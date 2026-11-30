@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Ian">
 <title>Ian Dashboard</title>
 <!-- THE BUILD STAMP LIVES HERE AND NOWHERE ELSE. The script reads this tag and the update check reads the same tag from the fetched page. -->
-<meta name="build" content="v21 build 641 (2026-11-25)">
+<meta name="build" content="v21 build 642 (2026-11-30)">
 <style>
 /* KIT BEGIN */
 /* Tokens. Values are fixed by PLAN 3.1 and DESIGN_SPEC.md. Pages add no colors. */
@@ -377,8 +377,8 @@ button.leg-i{min-height:44px}
 <!--APP-DATA:BEGIN--><script id="app-data" type="application/json">{
  "meta": {
   "schema": 1,
-  "generatedAt": "2026-11-25T17:06:09-06:00",
-  "generatedBy": "Dispatch job 25 Nov 2026, patch edit2 (sell side targets)",
+  "generatedAt": "2026-11-30T10:00:07-06:00",
+  "generatedBy": "app-morning-refresh manual run 30 Nov 2026 (finance build lane, Opus 2)",
   "sources": [
    {
     "name": "Deal board",
@@ -400,9 +400,9 @@ button.leg-i{min-height:44px}
    },
    {
     "name": "Plaid FNBO and Amex",
-    "asOf": "2026-11-24",
+    "asOf": "2026-11-30",
     "read": true,
-    "note": "Read only. FNBO 1177 and 8909 balances and transactions read 24 Nov. Amex Gold 1000 and Blue 1008 balances and posted rows read 24 Nov."
+    "note": "Read only. FNBO 1177 and 8909 balances and November transactions, Amex statements read 30 Nov."
    },
    {
     "name": "Amex points and Rakuten",
@@ -694,7 +694,7 @@ button.leg-i{min-height:44px}
    "property": "10828 S 218th St, Gretna",
    "side": "buy",
    "stage": "closed",
-   "moneyBucket": "owed",
+   "moneyBucket": "received",
    "tags": [],
    "keyDateLabel": "Closed",
    "keyDate": "2026-11-24",
@@ -706,8 +706,8 @@ button.leg-i{min-height:44px}
    "estimate": true,
    "take": null,
    "expectedPay": "2026-11-30",
-   "paidAmount": null,
-   "paidDate": null,
+   "paidAmount": 2244.2,
+   "paidDate": "2026-11-27",
    "detail": [
     {
      "label": "Closed",
@@ -1158,10 +1158,10 @@ button.leg-i{min-height:44px}
  ],
  "income": {
   "ytd": {
-   "netPaid": 54223.47,
-   "deals": 14,
-   "source": "NP Dodge Net Agent Comm to 31 Oct ($45,894.98, 11 deals) plus statement gross for Willis, Mattox and Vogel (Ian 23 Nov)",
-   "asOf": "2026-11-23"
+   "netPaid": 56467.67,
+   "deals": 15,
+   "source": "NP Dodge Net Agent Comm to 31 Oct ($45,894.98, 11 deals) plus statement gross for Willis, Mattox and Vogel (Ian 23 Nov); plus Theobald buy $2,244.20 deposit 27 Nov (Plaid)",
+   "asOf": "2026-11-30"
   },
   "paid": [
    {
@@ -1181,15 +1181,15 @@ button.leg-i{min-height:44px}
     "amount": 1883.74,
     "date": "2026-11-23",
     "source": "Ian 23 Nov, first hand, NP Dodge statement CommStmt240510. Deposit read in FNBO 8909 on 23 Nov (Plaid, read only)."
-   }
-  ],
-  "owed": [
+   },
    {
     "name": "Theobald buy",
     "amount": 2244.2,
-    "expected": "2026-11-30",
-    "basis": "Closed (Ian 25 Nov). Payment not confirmed. Estimate: gross 2362.32 less the 5 percent Marketing Investment, before the 30 percent set aside. Ian expected about Mon 30 Nov (23 Nov)."
-   },
+    "date": "2026-11-27",
+    "source": "Plaid 2026-11-27, FNBO 8909, NP DODGE RE SALE PAYROLL"
+   }
+  ],
+  "owed": [
    {
     "name": "Belknap",
     "amount": 1453.5,
@@ -1336,18 +1336,18 @@ button.leg-i{min-height:44px}
   }
  },
  "money": {
-  "asOf": "2026-11-24",
+  "asOf": "2026-11-30",
   "source": "Plaid read only, FNBO checking 8909 transactions Aug to 24 Nov 2026. Money in and out are the posted rows with moves between his own accounts left out (online account transfers, which includes the $6,000 transfer in and the $2,800 transfer out on 23 Nov). Venmo, Cash App and card payments are counted. Balances read 24 Nov.",
   "accounts": [
    {
     "name": "FNBO Free Checking",
     "mask": "1177",
-    "balance": 175.0
+    "balance": 175
    },
    {
     "name": "FNBO Free Checking",
     "mask": "8909",
-    "balance": 11319.2
+    "balance": 9947.64
    }
   ],
   "months": [
@@ -1368,22 +1368,11 @@ button.leg-i{min-height:44px}
    }
   ],
   "thisMonth": {
-   "in": 7908.39,
-   "out": 1767.27,
-   "throughDate": "2026-11-24"
+   "in": 10194.34,
+   "out": 1781.25,
+   "throughDate": "2026-11-30"
   },
-  "upcoming": [
-   {
-    "label": "Amex Gold 1000 statement due",
-    "amount": 2873.89,
-    "date": "2026-12-05"
-   },
-   {
-    "label": "Amex Blue Business Plus 1008 statement due",
-    "amount": 626.64,
-    "date": "2026-12-09"
-   }
-  ],
+  "upcoming": [],
   "taxSetAside": {
    "rate": 0.3,
    "grossReceived": 54223.47,
@@ -1433,7 +1422,8 @@ button.leg-i{min-height:44px}
     "asOf": "2026-11-18",
     "source": "Read 18 Nov with Ian signed in. Points, not dollars."
    }
-  }
+  },
+  "upcomingNote": "Amex Gold statement $2,873.89 paid Wed 25 Nov and Blue $626.64 paid Sat 28 Nov (Plaid). Next statements not issued yet."
  },
  "home": {
   "targetDate": "2027-08-01",
