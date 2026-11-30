@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-title" content="Ian">
 <title>Ian Dashboard</title>
 <!-- THE BUILD STAMP LIVES HERE AND NOWHERE ELSE. The script reads this tag and the update check reads the same tag from the fetched page. -->
-<meta name="build" content="v21 build 642 (2026-11-30)">
+<meta name="build" content="v21 build 643 (2026-11-30)">
 <style>
 /* KIT BEGIN */
 /* Tokens. Values are fixed by PLAN 3.1 and DESIGN_SPEC.md. Pages add no colors. */
@@ -283,6 +283,9 @@ button.leg-i{min-height:44px}
 /* KIT END */
 /* PAGE:home BEGIN */
 /* PAGE:home END */
+/* PAGE:pipeline BEGIN */
+.pl-row{padding:10px 0;border-top:1px solid var(--line)}.pl-row:first-child{border-top:0}.pl-n{font-size:15px;font-weight:600}.pl-s{font-size:12px;color:var(--gray);margin-top:2px}
+/* PAGE:pipeline END */
 /* PAGE:deals BEGIN */
 .dl-sec>div{display:flex;align-items:center}
 .dl-sec .xr-dot{margin-right:8px}
@@ -315,43 +318,7 @@ button.leg-i{min-height:44px}
 .in-line{padding:12px var(--pad);border-top:1px solid var(--line);font-size:12.5px;color:var(--gray2)}
 .in-foot{padding:0 4px}
 /* PAGE:income END */
-/* PAGE:money BEGIN */
-.mn-line{padding:12px var(--pad);border-top:1px solid var(--line);font-size:12.5px;color:var(--gray2)}
-.mn-cap{font-size:12px;font-weight:600;color:var(--gray);margin-bottom:6px}
-.mn-pad{padding:14px var(--pad) 12px}
-.mn-bigrow{display:flex;align-items:center;gap:8px}
-.mn-big{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.mn-small{font-size:12.5px;line-height:1.45;color:var(--gray);margin-top:6px}
-.mn-kv{margin-top:12px}
-.mn-note{font-size:13px;line-height:1.45;color:var(--gray);margin-top:12px}
-.mn-cb+.mn-cb{margin-top:8px}
-.mn-wrap .xr-n>span:first-child{white-space:normal;overflow:visible}
-.mn-flow .pr-b i.mn-z{width:100%!important;min-width:0;background:var(--cell)!important}
-.mn-foot{padding:0 4px}
-/* PAGE:money END */
-/* PAGE:house BEGIN */
-.hs-cap{font-size:12px;font-weight:600;color:var(--gray);margin:14px 0 4px}
-.hs-bigrow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.hs-big{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.hs-small{font-size:12.5px;line-height:1.45;color:var(--gray);margin-top:6px}
-.hs-trk{margin-top:14px}
-.hs-z{position:absolute;top:0;bottom:0;border-radius:3px}
-.hs-z.cl,.hs-sw.cl{background:var(--slate)}
-.hs-z.sf,.hs-sw.sf{background:var(--teal);opacity:.5}
-.hs-ax{display:flex;justify-content:space-between;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--gray2);font-variant-numeric:tabular-nums}
-.hs-lg{display:flex;flex-direction:column;gap:6px;margin-top:12px;font-size:12.5px;line-height:1.4;color:var(--gray)}
-.hs-lg div{display:flex;align-items:center;gap:8px}
-.hs-sw{flex:0 0 10px;height:10px;border-radius:3px}
-.hs-rows{display:flex;flex-direction:column;gap:8px}
-.hs-line{font-size:15px;line-height:1.45;padding:12px 0;border-top:1px solid var(--line)}
-.hs-line:first-child{border-top:0;padding-top:2px}
-.hs-line:last-child{padding-bottom:2px}
-.hs-wrap .xr-n>span:first-child,.hs-wrap .xr-s{white-space:normal;overflow:visible;text-overflow:clip}
-.hs-doc{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;padding:10px var(--pad);border-top:1px solid var(--line);font-size:15px;font-weight:700;color:var(--white)}
-.hs-doc .xr-ch{display:flex;align-items:center;justify-content:center}
-.hs-foot{padding:0 4px}
-.hs-note{padding:12px var(--pad);border-top:1px solid var(--line);font-size:12.5px;color:var(--gray2)}
-/* PAGE:house END */
+
 </style>
 </head>
 <body class="locked">
@@ -378,7 +345,7 @@ button.leg-i{min-height:44px}
  "meta": {
   "schema": 1,
   "generatedAt": "2026-11-30T10:00:07-06:00",
-  "generatedBy": "app-morning-refresh manual run 30 Nov 2026 (finance build lane, Opus 2)",
+  "generatedBy": "finance split 30 Nov 2026: money, home and trip moved to the finance app",
   "sources": [
    {
     "name": "Deal board",
@@ -1335,161 +1302,6 @@ button.leg-i{min-height:44px}
    }
   }
  },
- "money": {
-  "asOf": "2026-11-30",
-  "source": "Plaid read only, FNBO checking 8909 transactions Aug to 24 Nov 2026. Money in and out are the posted rows with moves between his own accounts left out (online account transfers, which includes the $6,000 transfer in and the $2,800 transfer out on 23 Nov). Venmo, Cash App and card payments are counted. Balances read 24 Nov.",
-  "accounts": [
-   {
-    "name": "FNBO Free Checking",
-    "mask": "1177",
-    "balance": 175
-   },
-   {
-    "name": "FNBO Free Checking",
-    "mask": "8909",
-    "balance": 9947.64
-   }
-  ],
-  "months": [
-   {
-    "month": "2026-08",
-    "in": 12737.75,
-    "out": 7587.76
-   },
-   {
-    "month": "2026-09",
-    "in": 1881.94,
-    "out": 2601.3
-   },
-   {
-    "month": "2026-10",
-    "in": 183.0,
-    "out": 3612.1
-   }
-  ],
-  "thisMonth": {
-   "in": 10194.34,
-   "out": 1781.25,
-   "throughDate": "2026-11-30"
-  },
-  "upcoming": [],
-  "taxSetAside": {
-   "rate": 0.3,
-   "grossReceived": 54223.47,
-   "shouldBeSetAside": 16267.04,
-   "note": "Held by his tax guy. The balance is not visible.",
-   "heldAt": "Edward Jones",
-   "estimate": true,
-   "requested": {
-    "amount": 2800.0,
-    "date": "2026-11-23",
-    "source": "Ian 23 Nov"
-   },
-   "basis": "Gross received = NP Dodge Net Agent Comm to 31 Oct $45,894.98 + Willis statement gross $3,836.90 + Mattox statement gross $2,508.71 + Vogel statement gross $1,982.88 (Ian 23 Nov). Estimate."
-  },
-  "cardBonuses": [
-   {
-    "card": "Amex Gold 1000",
-    "target": 8000,
-    "rewardPoints": 100000,
-    "left": 3439,
-    "deadline": "2027-03-20",
-    "asOf": "2026-11-21",
-    "source": "Amex spend tracker read 21 Nov (Ian 22 Nov): $3,439 left by 20 Mar 2027. Spend after 21 Nov is not subtracted.",
-    "estimate": false
-   },
-   {
-    "card": "Amex Blue Business Plus 1008",
-    "target": null,
-    "rewardPoints": 15000,
-    "left": 4303,
-    "deadline": "2027-01-21",
-    "asOf": "2026-11-21",
-    "source": "Amex spend tracker read 21 Nov (Ian 22 Nov): $4,303 left by 21 Jan 2027. Spend after 21 Nov is not subtracted. Target not on file.",
-    "estimate": false
-   }
-  ],
-  "points": {
-   "amexMR": {
-    "balance": 5740,
-    "asOf": "2026-11-23",
-    "source": "Ian, first hand."
-   },
-   "rakuten": {
-    "pending": 10542,
-    "balance": 11542,
-    "confirmed": 1000,
-    "asOf": "2026-11-18",
-    "source": "Read 18 Nov with Ian signed in. Points, not dollars."
-   }
-  },
-  "upcomingNote": "Amex Gold statement $2,873.89 paid Wed 25 Nov and Blue $626.64 paid Sat 28 Nov (Plaid). Next statements not issued yet."
- },
- "home": {
-  "targetDate": "2027-08-01",
-  "targetNote": "August 2027 at the earliest, Omaha",
-  "savings": {
-   "current": null,
-   "asOf": null,
-   "source": "not set"
-  },
-  "targets": {
-   "closingLow": 17000,
-   "closingHigh": 19000,
-   "safeLow": 48000,
-   "safeHigh": 58000
-  },
-  "cashByAugust": {
-   "low": 17000,
-   "high": 22500
-  },
-  "priceRule": {
-   "house": 250000,
-   "houseStretch": 260000,
-   "duplex": 400000,
-   "duplexStretch": 415000
-  },
-  "scenario": [
-   "A $260k house negotiated to $250k",
-   "His 2.4 percent commission covers closing as a credit",
-   "Parents gift the down payment",
-   "$15k of savings covers furnishing and a cushion",
-   "About $2,380 a month PITI"
-  ],
-  "levers": [
-   "A cheaper car saves about $280 a month",
-   "Shopping spend",
-   "More income before buying (the target is in the Home Affordability Budget 2027 doc)",
-   "Buying later or under $250k"
-  ],
-  "asOf": "2026-11-23",
-  "source": "Home purchase plan, Ian 22 Nov 2026",
-  "plannedAdds": [
-   {
-    "label": "2026 tax overage to the home fund",
-    "amount": 2000,
-    "approx": true,
-    "timing": "Jan to Feb 2027, after the tax guy confirms",
-    "note": null,
-    "source": "Ian 23 Nov 2026",
-    "asOf": "2026-11-23"
-   }
-  ],
-  "docs": [
-   {
-    "label": "Home Purchase Pricing 2027",
-    "url": "https://docs.google.com/document/d/1HYKSpFKySAYi-4QLiizyqs8L4M1kZFk7zUOdYcj0KDk/edit"
-   },
-   {
-    "label": "Home Affordability Budget 2027",
-    "url": "https://docs.google.com/document/d/1fiQIey-fGLnz1qa6d-mEE1avIinX062sEUxYm-jwWkc/edit"
-   },
-   {
-    "label": "Duplex analysis",
-    "url": "https://docs.google.com/document/d/1RAmXA1GXCW2e9HpsJcw3lzFkYYoOuFn_T4G_h_7NFcA/edit"
-   }
-  ]
- },
  "flags": [
   {
    "text": "Closed volume is $9,419,000 (Ian base $8,590,000 plus Theobald buy and Belknap). The board sum was $8,546,246 before these two, $43,754 under Ian base. Not reconciled.",
@@ -1511,94 +1323,7 @@ button.leg-i{min-height:44px}
    "source": "Deal board and Income projection",
    "asOf": "2026-11-24"
   }
- ],
- "trip": {
-  "name": "Rome and Amalfi, Apr 13 to 19, 2027",
-  "status": "Main trip. Nothing booked. Cancun is the backup.",
-  "party": 2,
-  "pointsHeld": 5740,
-  "pointsHeldAsOf": "2026-11-23",
-  "pointsNeeded": 118000,
-  "asOf": "2026-11-22",
-  "window": "Jan to Feb 2027",
-  "options": [
-   {
-    "role": "main",
-    "label": "Rome",
-    "points": 118000,
-    "taxes": 212,
-    "taxesApprox": true,
-    "cppLow": 1.27,
-    "cppHigh": 1.36,
-    "dates": "Out Tue Apr 13, back Tue Apr 20 (a day after Apr 19)",
-    "parts": [
-     {
-      "label": "out Apr 13, OMA to DTW to FCO",
-      "program": "Delta SkyMiles",
-      "perPerson": 25000,
-      "forParty": 50000
-     },
-     {
-      "label": "back Apr 20, FCO to YYZ to ORD to OMA",
-      "program": "LifeMiles",
-      "perPerson": 34000,
-      "forParty": 68000
-     }
-    ],
-    "withoutBonus": 124000,
-    "withoutBonusApprox": false,
-    "note": "Cash fare for 2 was $1,716 to $1,814 on one Kayak read, which gives the cents per point. Taxes are point.me's figure until the airline page confirms. point.me showed room for 2 on both legs. Delta.com and United.com were not searched.",
-    "source": "TRIP_DECISION_2026-11-16.md, point.me section of 22 Nov"
-   },
-   {
-    "role": "backup",
-    "label": "Cancun",
-    "points": 56000,
-    "taxes": 370,
-    "taxesApprox": true,
-    "cppLow": 1.72,
-    "cppHigh": 2.09,
-    "dates": "Out Mon Apr 5, back Sat Apr 10 (backup dates on file)",
-    "parts": [
-     {
-      "label": "out Apr 5, OMA to IAH to CUN",
-      "program": "LifeMiles",
-      "perPerson": 14000,
-      "forParty": 28000
-     },
-     {
-      "label": "back Apr 10, CUN to YYZ to ORD to OMA",
-      "program": "LifeMiles",
-      "perPerson": 14000,
-      "forParty": 28000
-     }
-    ],
-    "withoutBonus": 60000,
-    "withoutBonusApprox": true,
-    "note": "Cash fare for 2 was $1,331 to $1,538 on one Kayak read. The satellite read Aeroplan at 59,200 for 2 on 16 Nov. Not reconciled.",
-    "source": "TRIP_DECISION_2026-11-16.md, point.me section of 22 Nov"
-   }
-  ],
-  "bonus": {
-   "program": "LifeMiles",
-   "pct": 10,
-   "ends": "2026-12-16",
-   "note": "point.me prices already include it. It ends before the Jan to Feb booking window.",
-   "source": "TRIP_DECISION_2026-11-16.md, point.me section of 22 Nov"
-  },
-  "expected": [
-   {
-    "label": "Amex Gold bonus",
-    "points": 100000,
-    "timing": "Expected Jan 2027",
-    "source": "Ian, 23 Nov 2026"
-   }
-  ],
-  "conflicts": [
-   "The satellite file flights_2026-11-16_live_v2 shows Delta at 50,000 per person round trip for Rome. point.me shows different Delta prices. Not reconciled."
-  ],
-  "note": "Points needed is the Rome pair above, for 2 travelers."
- }
+ ]
 }</script><!--APP-DATA:END-->
 <script>
 (function(){
@@ -2151,264 +1876,30 @@ APP.pages.income=function(host,data){
   host.appendChild(K.el("div","in-foot")).appendChild(K.asOfFoot({source:"NP Dodge statements, Income projection and Ian",asOf:ytd.asOf,estimate:true}));
 };
 /* PAGE:income END */
-/* PAGE:money BEGIN */
-APP.pages.money=function(host,data){
-  var mo=data.money;
-  if(!mo){ host.appendChild(K.emptyLine("Money data is not on file")); return; }
-  var accts=mo.accounts||[], months=mo.months||[], tm=mo.thisMonth||null, up=mo.upcoming||[], tax=mo.taxSetAside||{}, cbs=mo.cardBonuses||[], pts=mo.points||{};
-  var MN=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  function isN(v){ return typeof v==="number"&&isFinite(v); }
-  function r2(v){ return Math.round(v*100)/100; }
-  function M(v){ return K.fmtMoney(v,{cents:true}); }
-  function D(v){ return K.fmtMoney(v); }
-  function grp(v){ return isN(v)?String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,","):"unknown"; }
-  function last4(m){ return String(m===null||m===undefined?"":m).slice(-4); }
-  function daysText(n){ if(n===null)return "days unknown"; if(n<0)return "deadline passed"; if(n===0)return "today"; return n+(n===1?" day":" days"); }
-  function whenText(n){ if(n===0)return "today"; if(n===1)return "tomorrow"; return "in "+n+" days"; }
-  var ytd=(data.income&&data.income.ytd)||{};
 
-  /* 1. Cash, one row per account. No total, ever. */
-  var cashRows=accts.map(function(a){
-    return K.expandRow({title:a.name,sub:"Ending "+last4(a.mask),right:M(a.balance),dotCls:false});
+/* PAGE:pipeline BEGIN */
+/* 30 Nov 2026, finance split: Money, House and trip moved to the finance app */
+ICONS.pipeline='<path d="M4 5h16l-6 7v6l-4 2v-8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>';
+APP.pages.pipeline=function(host,data){
+  var deals=(data&&data.deals)||[];
+  var GROUPS=[["coming_soon","Coming soon","Nothing coming soon right now"],["building_2027","2027 and later","Nothing on file for 2027"]];
+  function line(d){
+    var r=K.el("div","pl-row"); r.appendChild(K.el("div","pl-n",d.name||"Unnamed"));
+    var bits=[];
+    if(d.keyDateLabel||d.keyDate)bits.push((d.keyDateLabel||"Key date")+(d.keyDate?" "+K.fmtDate(d.keyDate):""));
+    if(typeof d.ianKeeps==="number"&&d.ianKeeps>0)bits.push("Ian keeps about "+K.fmtMoney(d.ianKeeps,{cents:false})+(d.estimate?" (estimate)":""));
+    if(d.side)bits.push(d.side==="buy"?"Buy side":d.side==="sell"?"Sell side":"Both sides");
+    r.appendChild(K.el("div","pl-s",bits.join(" \u00b7 ")||"No date yet")); return r;
+  }
+  GROUPS.forEach(function(g){
+    var xs=deals.filter(function(d){ return d.stage===g[0]; });
+    host.appendChild(K.card({title:g[1],sub:xs.length+(xs.length===1?" deal":" deals"),body:xs.length?xs.map(line):[K.emptyLine(g[2])]}));
   });
-  if(accts.length)cashRows.push(K.el("div","mn-line","The tax account is not included here."));
-  host.appendChild(K.card({title:"Cash",flush:accts.length>0,body:accts.length?cashRows:K.emptyLine("No accounts on file"),
-    foot:K.asOfFoot({source:"Plaid, read only",asOf:mo.asOf})}));
-
-  /* 2. Cash flow. This month to date on top, then paired bars for the closed months, newest first. */
-  if(tm||months.length){
-    var flowBody=[];
-    if(tm){
-      var cap=K.el("div");
-      cap.appendChild(K.el("div","mn-cap","This month to "+K.fmtDate(tm.throughDate)));
-      cap.appendChild(K.kvList([{label:"In",value:M(tm.in)},{label:"Out",value:M(tm.out)},
-        {label:"Difference",value:(isN(tm.in)&&isN(tm.out))?M(r2(tm.in-tm.out)):null}]));
-      flowBody.push(cap);
-    }
-    var ms=months.slice().sort(function(a,b){ return String(b.month).localeCompare(String(a.month)); });
-    if(ms.length){
-      var pb=K.pairedBars({rows:ms.map(function(m){ var mm=String(m.month).match(/-(\d{2})$/); return {label:mm?MN[+mm[1]-1]:"?",a:m.in,b:m.out}; }),aLabel:"In",bLabel:"Out"});
-      pb.classList.add("mn-flow");
-      Array.prototype.forEach.call(pb.querySelectorAll(".pr-row"),function(row,i){
-        var bars=row.querySelectorAll(".pr-b i");
-        if(bars[0]&&ms[i].in===0)bars[0].classList.add("mn-z");
-        if(bars[1]&&ms[i].out===0)bars[1].classList.add("mn-z");
-      });
-      flowBody.push(pb);
-    }
-    host.appendChild(K.card({title:"Cash flow",body:flowBody,
-      foot:K.asOfFoot({source:"Plaid, read only",asOf:tm?tm.throughDate:mo.asOf,note:"Transfers between his own accounts are left out."})}));
-  }
-
-  /* 3. Coming up, inside 14 days of the device date. */
-  var win=up.map(function(u){ return {u:u,n:K.daysUntil(u.date)}; }).filter(function(x){ return x.n!==null&&x.n>=0&&x.n<=14; })
-    .sort(function(a,b){ return a.n-b.n; });
-  var upCard=K.card({title:"Coming up",sub:"Next 14 days",flush:true,
-    body:win.length?win.map(function(x){ return K.expandRow({title:x.u.label,sub:K.fmtDate(x.u.date)+", "+whenText(x.n),right:M(x.u.amount),dotCls:false}); })
-                   :K.emptyLine("Nothing scheduled in the next 14 days"),
-    foot:K.asOfFoot({source:"Plaid card statements, read only",asOf:mo.asOf,note:"Statement balance and due date. AutoPay is not read."})});
-  upCard.classList.add("mn-wrap");
-  host.appendChild(upCard);
-
-  /* 4. Tax set aside. A should-be figure, never a balance. */
-  var tb=K.el("div","mn-pad");
-  tb.appendChild(K.el("div","mn-cap","Should be set aside"));
-  var big=K.el("div","mn-bigrow"); big.appendChild(K.el("div","mn-big",M(tax.shouldBeSetAside))); if(tax.estimate!==false)big.appendChild(K.tag("est")); tb.appendChild(big);
-  tb.appendChild(K.el("div","mn-small",(isN(tax.rate)?Math.round(tax.rate*100):"unknown")+" percent of "+M(tax.grossReceived)+" gross received this year"));
-  var kvs=[];
-  if(tax.heldAt)kvs.push({label:"Held at",value:tax.heldAt});
-  if(tax.requested&&isN(tax.requested.amount))kvs.push({label:"Requested",value:D(tax.requested.amount)+" on "+K.fmtDate(tax.requested.date)});
-  if(kvs.length){ var kw=K.el("div","mn-kv"); kw.appendChild(K.kvList(kvs)); tb.appendChild(kw); }
-  if(tax.note)tb.appendChild(K.el("div","mn-note",tax.note));
-  var taxBody=[tb];
-  if(tax.basis)taxBody.push(K.expandRow({title:"How this is figured",dotCls:false,foot:K.emptyLine(tax.basis)}));
-  host.appendChild(K.card({title:"Tax set aside",flush:true,body:taxBody,
-    foot:K.asOfFoot({source:"NP Dodge statements and Ian",asOf:ytd.asOf||mo.asOf,estimate:tax.estimate!==false})}));
-
-  /* 5. Card bonuses. A bar only when the target is on file. */
-  if(cbs.length){
-    var same=cbs.every(function(c){ return c.asOf===cbs[0].asOf; });
-    var cbBody=cbs.map(function(c){
-      var n=K.daysUntil(c.deadline), right=D(c.left)+" left, "+daysText(n), known=isN(c.target)&&isN(c.left), parts=[], blk;
-      if(known)parts.push(D(r2(c.target-c.left))+" of "+D(c.target)+" spent"); else parts.push("Target not on file, so no bar");
-      parts.push("Deadline "+K.fmtDate(c.deadline,{year:true}));
-      if(isN(c.rewardPoints))parts.push("Bonus "+grp(c.rewardPoints)+" points");
-      if(!same)parts.push("As of "+K.fmtDate(c.asOf));
-      if(known){
-        blk=K.progressBar({label:c.card,right:right,value:r2(c.target-c.left),max:c.target,tone:"amber"});
-      } else {
-        blk=K.el("div"); var h=K.el("div","pb-h"); h.appendChild(K.el("span",null,c.card)); h.appendChild(K.el("span",null,right)); blk.appendChild(h);
-      }
-      var w=K.el("div","mn-cb"); w.appendChild(blk); w.appendChild(K.el("div","mn-small",parts.join(". "))); return w;
-    });
-    host.appendChild(K.card({title:"Card bonuses",body:cbBody,
-      foot:same?K.asOfFoot({source:"Amex spend tracker, read by Ian",asOf:cbs[0].asOf,estimate:cbs.some(function(c){ return c.estimate; }),note:"Spend after the as of date is not subtracted."}):null}));
-  }
-
-  /* 6. Points, two tiles. Null prints unknown. */
-  var mr=pts.amexMR||{}, rk=pts.rakuten||{};
-  host.appendChild(K.sectionHead({title:"Points"}));
-  host.appendChild(K.chipRow([
-    {value:isN(mr.balance)?grp(mr.balance):null,label:"Amex points, last read "+K.fmtDate(mr.asOf)},
-    {value:isN(rk.pending)?grp(rk.pending):null,label:"Rakuten points pending, last read "+K.fmtDate(rk.asOf)}]));
-  var pl=K.el("div","mn-small");
-  var l1="Amex points: "+(mr.source||"source unknown"), l2="Rakuten: "+(rk.source||"source unknown");
-  if(isN(rk.balance)&&isN(rk.confirmed))l2+=" Balance "+grp(rk.balance)+" points, "+grp(rk.confirmed)+" confirmed.";
-  pl.appendChild(K.el("div",null,l1)); pl.appendChild(K.el("div",null,l2));
-  host.appendChild(pl);
-
-  /* 7. Trip points card. Facts only. Renders nothing when trip is missing. */
-  var tr=data.trip;
-  if(tr){
-    var held=isN(mr.balance)?mr.balance:null, need=isN(tr.pointsNeeded)?tr.pointsNeeded:null;
-    var exp=(tr.expected||[]).filter(function(x){ return isN(x.points); });
-    var expSum=exp.reduce(function(a,x){ return a+x.points; },0);
-    var tb2=[];
-    if(tr.name)tb2.push(K.el("div","mn-cap",tr.name)); else tb2.push(K.emptyLine("Trip not picked yet"));
-    if(need!==null){
-      tb2.push(K.progressBar({label:"Points held",right:grp(held)+" of "+grp(need)+" points",value:held,max:need,ghost:(held!==null&&expSum>0)?expSum:null,tone:"violet"}));
-    } else {
-      tb2.push(K.emptyLine("Points needed: not picked yet"));
-    }
-    if(exp.length&&need!==null)tb2.push(K.el("div","mn-small",exp.map(function(x){ var tm=x.timing?x.timing.charAt(0).toLowerCase()+x.timing.slice(1):"timing unknown"; return "Hatched: "+x.label+" "+grp(x.points)+", "+tm+", not earned yet."; }).join(" ")));
-    if(tr.status)tb2.push(K.el("div","mn-small",tr.status));
-    tb2.push(K.el("div","mn-small","Tap for routes and points per part."));
-    function cppText(lo,hi){
-      if(!isN(lo)&&!isN(hi))return "unknown";
-      var a=isN(lo)?lo.toFixed(1):null, b=isN(hi)?hi.toFixed(1):null;
-      if(a===null)return b; if(b===null||a===b)return a; return a+" to "+b;
-    }
-    function openTrip(){
-      var nodes=[];
-      var top=[{label:"Trip",value:tr.name||null},{label:"Status",value:tr.status||null},{label:"Booking window",value:tr.window||null},
-        {label:"Travelers",value:isN(tr.party)?String(tr.party):null},
-        {label:"Points held",value:grp(held)+" (read "+K.fmtDate(mr.asOf)+")"},
-        {label:"Points needed",value:need===null?"not picked yet":grp(need)+" for "+(isN(tr.party)?tr.party:"unknown")}];
-      nodes.push(K.card({body:K.kvList(top)}));
-      (tr.options||[]).forEach(function(o){
-        var rows=[], b=K.el("div");
-        if(o.dates)b.appendChild(K.el("div","mn-cap",o.dates));
-        (o.parts||[]).forEach(function(p){ rows.push({label:p.program+", "+p.label,value:grp(p.perPerson)+" each, "+grp(p.forParty)+" for "+(isN(tr.party)?tr.party:"unknown")}); });
-        rows.push({label:"Total points for "+(isN(tr.party)?tr.party:"unknown"),value:isN(o.points)?grp(o.points):null});
-        rows.push({label:"Taxes",value:isN(o.taxes)?(o.taxesApprox?"about ":"")+D(o.taxes)+" est":null});
-        rows.push({label:"Cents per point",value:cppText(o.cppLow,o.cppHigh)+" cents est"});
-        if(isN(o.withoutBonus))rows.push({label:"Without the "+((tr.bonus&&tr.bonus.program)||"transfer")+" bonus",value:(o.withoutBonusApprox?"about ":"")+grp(o.withoutBonus)});
-        b.appendChild(K.kvList(rows));
-        if(o.note)b.appendChild(K.el("div","mn-note",o.note));
-        nodes.push(K.card({title:o.label+(o.role==="backup"?", backup":", main trip"),sub:isN(o.points)?grp(o.points)+" points":null,body:b,foot:K.asOfFoot({source:o.source,asOf:tr.asOf,estimate:true})}));
-      });
-      if(tr.bonus){
-        var bn=K.daysUntil(tr.bonus.ends), bt=bn===null?"unknown":(bn<0?"ended":(bn===0?"today":bn+(bn===1?" day left":" days left")));
-        nodes.push(K.card({title:"Transfer bonus on file",body:[K.kvList([{label:"Program",value:tr.bonus.program},{label:"Bonus",value:isN(tr.bonus.pct)?tr.bonus.pct+" percent":null},{label:"Ends",value:K.fmtDate(tr.bonus.ends,{year:true})+", "+bt}]),tr.bonus.note?K.el("div","mn-note",tr.bonus.note):null],foot:K.asOfFoot({source:tr.bonus.source,asOf:tr.asOf})}));
-      }
-      if(exp.length){
-        nodes.push(K.card({title:"Expected points",body:K.kvList(exp.map(function(x){ return {label:x.label,value:grp(x.points)+". "+(x.timing||"Timing unknown")+", not earned yet."}; })),foot:K.asOfFoot({source:exp[0].source,asOf:"2026-11-23"})}));
-      }
-      if((tr.conflicts||[]).length){
-        nodes.push(K.card({title:"Not reconciled",body:tr.conflicts.map(function(c){ return K.emptyLine(c); }),foot:K.asOfFoot({source:"the files named in the line",asOf:tr.asOf})}));
-      }
-      K.sheet({title:"Trip points",node:nodes});
-    }
-    host.appendChild(K.card({title:"Trip points",body:tb2,onTap:openTrip,foot:K.asOfFoot({source:"point.me award search",asOf:tr.asOf,note:"Points held last read "+K.fmtDate(mr.asOf)+"."})}));
-  }
-
-  /* 8. Foot */
-  host.appendChild(K.el("div","mn-foot")).appendChild(K.asOfFoot({source:"Plaid read only, the Amex tracker, Rakuten and Ian",asOf:mo.asOf}));
+  host.appendChild(K.card({title:"Money, house and trip",body:[K.emptyLine("These moved to the finance app on 30 Nov 2026.")]}));
 };
-/* PAGE:money END */
-/* PAGE:house BEGIN */
-APP.pages.house=function(host,data){
-  var h=data.home;
-  if(!h){ host.appendChild(K.emptyLine("House data is not on file")); return; }
-  var t=h.targets||{}, sv=h.savings||{}, cb=h.cashByAugust||{}, pr=h.priceRule||{}, pa=Array.isArray(h.plannedAdds)?h.plannedAdds:[];
-  function isN(v){ return typeof v==="number"&&isFinite(v); }
-  function D(v){ return K.fmtMoney(v); }
-  function line(t2){ return K.el("div","hs-line",t2); }
-  var cur=isN(sv.current)?sv.current:null;
-
-  /* Countdown. Month ends left from today up to the target date, this month included. */
-  var days=K.daysUntil(h.targetDate), months=null, tp=String(h.targetDate||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  if(tp){
-    var now=new Date(), tgt=Date.UTC(+tp[1],+tp[2]-1,+tp[3]), today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate()), n=0, y=now.getFullYear(), m=now.getMonth();
-    for(var i=0;i<600;i++){ var endDay=Date.UTC(y,m+1,0); if(endDay>=tgt)break; if(endDay>=today)n++; m++; if(m>11){ m=0; y++; } }
-    months=n;
-  }
-  function need(target){
-    if(cur===null||!isN(target))return null;
-    if(target-cur<=0)return 0;
-    if(!months)return null;
-    return Math.ceil((target-cur)/months);
-  }
-  function needText(v){ return v===null?"unknown":(v===0?"Reached":D(v)+" a month"); }
-  var sub=(days===null?"unknown days":(days<=0?"Target date reached":days+(days===1?" day":" days")))+(h.targetNote?". "+h.targetNote+".":".");
-  var heroBody=K.el("div");
-  heroBody.appendChild(K.hero({label:"Countdown to "+K.fmtDate(h.targetDate,{year:true}),value:months,format:"int",unit:months===1?"month":"months",sub:sub,tone:"teal"}));
-  if(months!==null)heroBody.appendChild(K.el("div","hs-small","Counts month ends from now to the target, this month included."));
-  heroBody.appendChild(K.el("div","hs-cap","Needed each month to reach the safe target"));
-  heroBody.appendChild(K.kvList([{label:"Low target",value:needText(need(t.safeLow))},{label:"High target",value:needText(need(t.safeHigh))}]));
-  host.appendChild(K.card({hero:true,tone:"teal",body:heroBody}));
-
-  /* Fund. A track from $0 to the high safe target with two zones. No fill until a balance is set. */
-  var fb=K.el("div"), row=K.el("div","hs-bigrow");
-  row.appendChild(K.el("div","hs-big",cur===null?"Not set":D(cur)));
-  fb.appendChild(row);
-  if(isN(t.safeHigh)&&t.safeHigh>0){
-    var bar=K.progressBar({value:cur===null?0:Math.min(cur,t.safeHigh),max:t.safeHigh,tone:"teal"}), trk=bar.querySelector(".pb-t");
-    var zone=function(lo,hi,cls){
-      if(!isN(lo)||!isN(hi)||hi<lo)return;
-      var z=K.el("div","hs-z "+cls); z.style.left=(lo/t.safeHigh*100)+"%"; z.style.width=((hi-lo)/t.safeHigh*100)+"%"; trk.insertBefore(z,trk.firstChild);
-    };
-    zone(t.closingLow,t.closingHigh,"cl"); zone(t.safeLow,t.safeHigh,"sf");
-    var tw=K.el("div","hs-trk"); tw.appendChild(bar); fb.appendChild(tw);
-    var ax=K.el("div","hs-ax"); ax.appendChild(K.el("span",null,"$0")); ax.appendChild(K.el("span",null,D(t.safeHigh))); fb.appendChild(ax);
-    var lg=K.el("div","hs-lg"), l1=K.el("div"), l2=K.el("div");
-    l1.appendChild(K.el("i","hs-sw cl")); l1.appendChild(K.el("span",null,"Closing costs "+K.fmtRange(t.closingLow,t.closingHigh)));
-    l2.appendChild(K.el("i","hs-sw sf")); l2.appendChild(K.el("span",null,"Safe target "+K.fmtRange(t.safeLow,t.safeHigh)));
-    lg.appendChild(l1); lg.appendChild(l2); fb.appendChild(lg);
-  }
-  host.appendChild(K.card({title:"Fund",sub:"Savings toward the home",body:fb}));
-
-  /* Cash by August, a range, always an estimate. */
-  var cbw=K.el("div"), cbb=K.el("div","hs-bigrow"); cbb.appendChild(K.el("div","hs-big",K.fmtRange(cb.low,cb.high))); cbb.appendChild(K.tag("est"));
-  cbw.appendChild(cbb); cbw.appendChild(K.el("div","hs-small","With both optional adds."));
-  host.appendChild(K.card({title:"Cash by August",body:cbw}));
-
-  /* Planned adds. Plans, not balances: nothing here is added into the fund. */
-  var paRows=pa.map(function(a){
-    var sub=[a.timing,a.note].filter(function(x){ return !!x; }).join(". ");
-    return K.expandRow({title:a.label,sub:sub||undefined,right:isN(a.amount)?(a.approx?"About ":"")+D(a.amount):null,dotCls:false,tags:a.approx?["est"]:[]});
-  });
-  var paAsOf=pa.reduce(function(m2,a){ return (a.asOf&&String(a.asOf)>m2)?String(a.asOf):m2; },"");
-  var paCard=K.card({title:"Planned adds",flush:true,body:pa.length?paRows.concat([K.el("div","hs-note","Plans only. Not part of the fund balance above.")]):K.emptyLine("No planned adds on file"),
-    foot:pa.length?K.asOfFoot({source:"Ian",asOf:paAsOf||null}):null});
-  paCard.classList.add("hs-wrap"); host.appendChild(paCard);
-
-  /* Price rule, 2 by 2. */
-  host.appendChild(K.card({title:"Price rule",body:K.el("div","hs-rows")}));
-  var prBody=host.lastChild.querySelector(".card-b");
-  prBody.appendChild(K.chipRow([{value:D(pr.house),label:"House goal"},{value:D(pr.houseStretch),label:"House stretch"}]));
-  prBody.appendChild(K.chipRow([{value:D(pr.duplex),label:"Duplex goal"},{value:D(pr.duplexStretch),label:"Duplex stretch, about"}]));
-
-  /* The scenario and the levers, plain lines. */
-  var sc=Array.isArray(h.scenario)?h.scenario:[], lv=Array.isArray(h.levers)?h.levers:[];
-  function lines(list,none){ if(!list.length)return K.emptyLine(none); var w=K.el("div"); list.forEach(function(x){ w.appendChild(line(x)); }); return w; }
-  host.appendChild(K.card({title:"The scenario Ian likes",body:lines(sc,"No scenario on file")}));
-  host.appendChild(K.card({title:"Levers",body:lines(lv,"No levers on file")}));
-
-  /* Docs, links in a new tab. */
-  var docs=Array.isArray(h.docs)?h.docs:[];
-  var dl=docs.map(function(d){
-    var a=K.el("a","hs-doc"); a.href=d.url; a.target="_blank"; a.rel="noopener noreferrer";
-    a.appendChild(K.el("span",null,d.label)); var ch=K.el("span","xr-ch"); ch.appendChild(K.icon("chev")); a.appendChild(ch); return a;
-  });
-  host.appendChild(K.card({title:"Docs",flush:true,body:dl.length?dl:K.emptyLine("No documents on file")}));
-
-  /* Foot */
-  host.appendChild(K.el("div","hs-foot")).appendChild(K.asOfFoot({source:h.source||"BRAIN HOME_PURCHASE_2027.md",asOf:sv.asOf||h.asOf||null}));
-};
-/* PAGE:house END */
+/* PAGE:pipeline END */
 /* SHELL BEGIN */
-var TABS=[{id:"home",label:"Home"},{id:"deals",label:"Deals"},{id:"income",label:"Income"},{id:"money",label:"Money"},{id:"house",label:"House"}];
+var TABS=[{id:"home",label:"Home"},{id:"deals",label:"Deals"},{id:"income",label:"Income"},{id:"pipeline",label:"Pipeline"}];
 var VIEW_KEY="ianDash.v3", UNLOCK_KEY="ianDash.unlock", CODE="2007";
 var view={tab:"home"}, entered="";
 function $(id){ return document.getElementById(id); }
