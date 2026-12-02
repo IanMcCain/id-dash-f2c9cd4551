@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="fin build 23 (2026-12-02)">
+<meta name="build" content="fin build 24 (2026-12-02)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -127,7 +127,7 @@ html,body{background:var(--bg);color:#000;font-family:-apple-system,BlinkMacSyst
 body{padding:0 0 calc(66px + env(safe-area-inset-bottom))}
 header{display:block;padding:calc(env(safe-area-inset-top) + 14px) 20px 10px}
 header h1{font-size:34px!important;font-weight:700!important;line-height:41px;letter-spacing:.37px!important;margin:0;color:#000!important}
-header .sub{display:block;font-size:13px;font-weight:600;color:var(--g);text-transform:uppercase;letter-spacing:0;min-height:16px}
+header .sub{display:none}
 #bk{display:none}
 #hdr.inl{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:center;max-width:none;height:calc(44px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 0 0;background:rgba(249,249,249,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-bottom:.5px solid var(--sep)}
 #hdr.inl h1{font-size:17px!important;font-weight:600!important;line-height:22px;letter-spacing:-.4px!important;max-width:55%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -153,8 +153,8 @@ main{padding:0 16px}main,header,#stale{max-width:600px}#sh{max-width:600px}
 .caprow{border-top:.5px solid var(--sep);background:none;color:#000}
 .empty{font-size:15px;color:var(--g)}
 .foot{border:0;text-align:center;color:var(--g);font-size:13px;padding:4px 0 12px}
-.tl{padding:0 16px;min-height:56px;position:relative}.tl+.tl::before{content:"";position:absolute;top:0;left:68px;right:0;height:.5px;background:var(--sep)}
-.tld b{font-weight:600;color:#000}.tld span{color:var(--g)}.tlm::before{background:#E5E5EA}.tl .l div:first-child{font-size:17px;font-weight:400}.tl .press:active,.tl.press:active{background:#D1D1D6}
+.tl{padding:0 16px;min-height:56px;position:relative}.tl+.tl::before{content:"";position:absolute;top:0;left:68px;right:0;height:.5px;background:var(--sep)}.tl{gap:12px}
+.tlm{display:none}.tld b{font-weight:600;color:#000}.tld span{color:var(--g)}.tlm::before{background:#E5E5EA}.tl .l div:first-child{font-size:17px;font-weight:400}.tl .press:active,.tl.press:active{background:#D1D1D6}
 .hc{border-radius:7px;color:#000}.hnav button{background:rgba(118,118,128,.12);color:var(--acc)}
 .gbar i{background:#E5E5EA}.gbar i u{background:var(--acc)}
 nav{height:calc(50px + env(safe-area-inset-bottom));padding:0 0 env(safe-area-inset-bottom);background:rgba(249,249,249,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
@@ -171,7 +171,7 @@ nav .bd{position:absolute;top:2px;left:calc(50% + 5px);min-width:18px;height:18p
 .sk{background:linear-gradient(90deg,#E5E5EA 25%,#F2F2F7 50%,#E5E5EA 75%);background-size:200% 100%}
 svg text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
 /* inset grouped list */
-.sh{font-size:13px;color:var(--g);text-transform:uppercase;margin:0 16px 7px;letter-spacing:0}
+.sh{font-size:15px;font-weight:600;color:#3C3C43;margin:0 4px 8px;letter-spacing:-.2px}
 .grp{background:#fff;border-radius:12px;overflow:hidden}
 .sf{font-size:13px;color:var(--g);margin:7px 16px 24px}.sgap{height:24px}
 .ir{display:flex;align-items:center;min-height:44px;padding:11px 16px;gap:10px;position:relative}
@@ -358,7 +358,7 @@ var MORE = [['accounts', 'Accounts'], ['statements', 'Card statements'], ['loans
 function show() {
   $('lock').style.display = 'none'; $('app').style.display = 'block';
   $('nav').innerHTML = TABS.map(function (t) {
-    return '<button class="press" data-tab="' + t[0] + '"><svg viewBox="0 0 24 24">' + ICON[t[0]] + '</svg>' + t[1] + (t[0] === 'more' && reviewCount() ? '<span class="bd num">' + reviewCount() + '</span>' : '') + '</button>';
+    return '<button class="press" data-tab="' + t[0] + '"><svg viewBox="0 0 24 24">' + ICON[t[0]] + '</svg>' + t[1] + '</button>';
   }).join('');
   Array.prototype.forEach.call($('nav').children, function (b) { b.onclick = function () { go(b.getAttribute('data-tab'), null); }; });
   poke(); go(TAB, SUB);
@@ -375,7 +375,7 @@ function go(tab, sub) {
   $('ttl').style.color = '';
   PICK = null; PM = null;
   var seen = !!SEEN[page]; SEEN[page] = 1; $('main').className = seen ? 'seen' : '';  // draw in motion plays once per view per unlock
-  $('hsub').textContent = TAB === 'home' && !SUB ? new Date(D.meta.asOf + 'T12:00:00').toLocaleString('en-US', {weekday: 'long', month: 'long', day: 'numeric'}) : '';
+  $('hsub').textContent = '';
   $('hdr').className = SUB ? 'inl' : ''; $('app').className = SUB ? 'subp' : '';
   $('bkt').textContent = titles[TAB] || 'Back';
   $('bk').onclick = function () { go(TAB, null); };
@@ -609,8 +609,8 @@ function timeline() {
     var d = new Date(x.date + 'T12:00:00'), same = x.date === last;
     last = x.date;
     return '<div class="tl press"' + tap(x.fn) + '><div class="tld">' + (same ? '' : '<b class="num">' + d.getDate() + '</b><span>' + d.toLocaleString('en-US', {month: 'short'}) + '</span>') + '</div>' +
-      '<div class="tlm"><i style="background:' + (x.pot === 'B' ? '#8E8E93' : 'var(--acc)') + '"></i></div><div class="l"><div>' + esc(x.name) + '</div><div class="lab">' + (x.pot === 'B' && x.card ? 'Business &#xB7; ' : '') +
-      (same ? 'same day' : (x.n === 0 ? 'today' : x.n === 1 ? 'tomorrow' : 'in ' + x.n + ' days')) + ' &#xB7; ' + esc(x.kind) + '</div></div>' +
+      '<div class="tlm"><i style="background:' + (x.pot === 'B' ? '#8E8E93' : 'var(--acc)') + '"></i></div><div class="l"><div>' + esc(x.name) + '</div><div class="lab">' + (x.pot === 'B' && x.card ? 'Business, ' : '') +
+      (same ? 'same day' : (x.n === 0 ? 'today' : x.n === 1 ? 'tomorrow' : 'in ' + x.n + ' days')) + ', ' + esc(x.kind) + '</div></div>' +
       '<div class="r num" style="font-weight:500">' + (x.amount == null ? '' : m2(x.amount)) + '</div></div>';
   }).join('');
 }
@@ -675,7 +675,7 @@ PAGES.home = function () {
     var nm = s.label.replace(' (ex Discover)', '').replace(' Business Plus', ' Business'), now = s.balanceNow != null;
     if (!now) anyStmt = true;
     var st2 = s.paid ? ', paid' : s.status === 'unverified' ? ', <span class="warnc">payment not seen yet</span>' : (s.daysToDue != null && s.daysToDue < 0 ? ', <span class="badc">past due</span>' : '');
-    return irow(esc(nm), (s.pot === 'B' ? 'Business &#xB7; ' : '') + (s.dueDate ? 'Due ' + esc(sdate(s.dueDate)) : 'Due date not known') + st2 + (now ? '' : ' &#xB7; statement balance'),
+    return irow(esc(nm), (s.pot === 'B' ? 'Business, ' : '') + (s.dueDate ? 'Due ' + esc(sdate(s.dueDate)) : 'Due date not known') + st2 + (now ? '' : ', statement balance'),
       m2(now ? s.balanceNow : s.statementBalance), function () { go('home', 'statements'); }, {k: 1});
   }).join('');
   var allAuto = ss.length && ss.every(function (s) { return s.autopay === true; });
@@ -691,7 +691,7 @@ PAGES.home = function () {
   // 4. upcoming bills, next 14 days
   var up = upItems(14).filter(function (x) { return x.amount != null; });
   var bills = up.slice(0, 5).map(function (x) {
-    return irow(esc(x.card ? x.name.replace(' payment due', '') : x.name), (x.card ? 'Card payment &#xB7; ' : '') + whenTxt(x.n) + ', ' + esc(sdate(x.date)) + (x.pot === 'B' ? ' &#xB7; Business' : ''), m2(x.amount), x.fn, {k: 1});
+    return irow(esc(x.card ? x.name.replace(' payment due', '') : x.name), (x.card ? 'Card payment, ' : '') + whenTxt(x.n) + ', ' + esc(sdate(x.date)) + (x.pot === 'B' ? ', Business' : ''), m2(x.amount), x.fn, {k: 1});
   }).join('') || irow('Nothing due in the next 14 days', '', '', null);
   bills += irow('<span style="color:var(--acc)">All bills</span>', '', up.length > 5 ? (up.length - 5) + ' more' : '', function () { go('bills', null); });
   return grp('Credit cards', cards || irow('No card statements on file', '', '', null), (anyStmt ? 'A card not linked in Plaid shows its last statement balance. ' : '') + (allAuto ? 'AutoPay is on for every card.' : '')) +
@@ -719,14 +719,14 @@ PAGES.review = function () {
   }, {k: 1});
   D.alerts.forEach(function (a) {
     if (a.id === 'al-missing-sheet') return;
-    rows += irow(esc(a.text), esc(a.kind) + ' &#xB7; ' + (a.pot === 'B' ? 'Business' : 'Personal') + (a.date ? ' &#xB7; ' + esc(dname(a.date)) : ''), a.severity === 'bad' ? '<span class="badc">' + esc(a.severity) + '</span>' : '', alertSheet, {tcls: 'wr'});
+    rows += irow(esc(a.text), esc(a.kind) + ', ' + (a.pot === 'B' ? 'Business' : 'Personal') + (a.date ? ', ' + esc(dname(a.date)) : ''), a.severity === 'bad' ? '<span class="badc">' + esc(a.severity) + '</span>' : '', alertSheet, {tcls: 'wr'});
   });
   return grp('Needs a look', rows || irow('Nothing needs a look', '', '', null), 'Ask Claude in Dispatch about any of these.') +
     grp('', irow('Questions for Ian', '', String((D.questions || []).length), function () { go(TAB, 'questions'); }), '');
 };
 function alertSheet() {
   sheet('<h2>Alerts</h2>' + (D.alerts.map(function (a) {
-    return '<div class="row"><div class="l"><div>' + esc(a.text) + '</div><div class="lab">' + esc(a.kind) + ' &#xB7; ' + (a.pot === 'B' ? 'Business' : 'Personal') + (a.date ? ' &#xB7; ' + esc(dname(a.date)) : '') + '</div></div>' +
+    return '<div class="row"><div class="l"><div>' + esc(a.text) + '</div><div class="lab">' + esc(a.kind) + ', ' + (a.pot === 'B' ? 'Business' : 'Personal') + (a.date ? ', ' + esc(dname(a.date)) : '') + '</div></div>' +
       '<div class="r"><span class="chip ' + (a.severity === 'bad' ? 'bad' : a.severity === 'warn' ? 'warn' : '') + '">' + esc(a.severity) + '</span></div></div>';
   }).join('') || '<div class="empty">No alerts.</div>'));
 }
@@ -749,7 +749,7 @@ PAGES.spend = function () {
   }
   var rows = cats.map(function (c) {
     var v = sp.byCat[c] || [], d = (v[i] || 0) - (v[i - 1] || 0);
-    return irow(cn(c), Math.round(th[c] / (tot || 1) * 100) + '%' + (Math.abs(d) >= 0.5 ? ' &#xB7; ' + (d > 0 ? '+' : '-') + m0(Math.abs(d)) + ' vs ' + mname(D.spend.months[i - 1]) : ''), m0(th[c]), function () { catSheet(c); }, {dot: cc(c), k: 1});
+    return irow(cn(c), Math.round(th[c] / (tot || 1) * 100) + '%' + (Math.abs(d) >= 0.5 ? ', ' + (d > 0 ? '+' : '-') + m0(Math.abs(d)) + ' vs ' + mname(D.spend.months[i - 1]) : ''), m0(th[c]), function () { catSheet(c); }, {dot: cc(c), k: 1});
   }).join('');
   var st = safeToSpend();
   var more = (p === 'P' ? irow('Safe to spend', '', st.over > 0 ? '<span class="badc">Over by ' + m0(st.over) + '</span>' : m0(st.v), safeSheet) : '') + irow('Month totals and refunds', '', m2(tot + refTot), totSheet) + irow('12 months', '', '', function () { go('spend', 'history'); }) +
@@ -757,7 +757,7 @@ PAGES.spend = function () {
   return seg('spend', rerender) +
     '<div class="grp dcard">' + donut(cats.map(function (c) { return [c, th[c]]; }), tot, mname(D.spend.months[i]) + (p === 'P' ? ', personal' : ', business')) +
     '<div class="lab num" style="text-align:center;margin-top:6px">' + delta(sp.total[i], sp.total[i - 1], mname(D.spend.months[i - 1])) + '</div></div><div class="sgap"></div>' +
-    grp('Categories', rows || irow('No spend in this pot this month', '', '', null), 'Tap a slice or a category for its 12 months.') +
+    grp('Categories', rows || irow('No spend in this pot this month', '', '', null), '') +
     grp('', more, '');
 };
 PAGES.history = function () {
@@ -824,7 +824,7 @@ PAGES.bills = function () {
   if (BILLS_VIEW === 'cal') return '<div class="card"><div class="ct"><b>' + cal.toLocaleString('en-US', {month: 'long', year: 'numeric'}) + '</b><span>dots due, &#x2713; paid</span></div>' +
     '<div style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:2px">' + ['S', 'M', 'T', 'W', 'T', 'F', 'S'].map(function (x) { return '<div class="lab">' + x + '</div>'; }).join('') + g + '</div></div>';
   return '<div class="sh">Coming up</div><div class="grp">' + timeline() + '</div><div class="sf">Next 35 days. Business items are labeled.</div>' +
-    grp('', irow('Subscriptions', D.subscriptions.length + ' active &#xB7; left in ' + mname(cm) + ': personal ' + m0(lp) + ', business ' + m0(lb), '', function () { go('bills', 'subs'); }) +
+    grp('', irow('Subscriptions', D.subscriptions.length + ' active, left in ' + mname(cm) + ': personal ' + m0(lp) + ', business ' + m0(lb), '', function () { go('bills', 'subs'); }) +
       ((D.statements || []).length ? irow('Card statements', D.statements.length + ' cards', '', function () { go('bills', 'statements'); }) : '') +
       irow('Calendar', cal.toLocaleString('en-US', {month: 'long'}), '', function () { go('bills', 'cal'); }), '');
 };
@@ -896,12 +896,12 @@ function goalCards() {
 PAGES.goals = function () {
   var house = null, trip = null, car = D.carPlan, gs = D.goalSavings, l = D.loans[0];
   D.goals.forEach(function (g) { if (g.id === 'house') house = g; if (g.id === 'trip') trip = g; });
-  var pct = function (g) { return g.saved == null ? '' : ' &#xB7; ' + Math.round(g.saved / g.target * 100) + '%'; };
+  var pct = function (g) { return g.saved == null ? '' : ', ' + Math.round(g.saved / g.target * 100) + '%'; };
   var rows = (house ? irow(esc(house.label), 'of ' + m0(house.target) + pct(house), house.saved == null ? 'Unknown' : cu(house.saved), function () { go('goals', 'house'); }, {k: 1}) : '') +
-    (trip ? irow('Punta Cana', 'Resort and flights paid &#xB7; spending money of ' + m0(trip.target), trip.saved == null ? 'Unknown' : cu(trip.saved), function () { go('goals', 'trip'); }, {k: 1}) : '') +
+    (trip ? irow('Punta Cana', 'Resort and flights paid, spending money of ' + m0(trip.target), trip.saved == null ? 'Unknown' : cu(trip.saved), function () { go('goals', 'trip'); }, {k: 1}) : '') +
     (car ? irow('Planned car (Jan)', 'A loan, not savings', m0(car.low) + ' to ' + m0(car.high), function () { go('goals', 'car'); }) : '');
   return grp('Goals', rows, gs ? 'Savings read from FNBO checking ' + esc(gs.last4) + ' on every refresh: ' + (gs.balance == null ? 'unknown' : m0(gs.balance)) + '.' : '') +
-    grp('Loans', irow(esc(l.label), 'Payoff about ' + esc(mname(l.payoffDate)) + ' ' + l.payoffDate.slice(0, 4) + (l.paidThisMonth ? ' &#xB7; paid this month' : ''), cu(l.balance), function () { go('goals', 'loans'); }, {k: 1}), 'Estimate.');
+    grp('', irow(esc(l.label), 'Payoff about ' + esc(mname(l.payoffDate)) + ' ' + l.payoffDate.slice(0, 4) + (l.paidThisMonth ? ', paid this month' : ''), cu(l.balance), function () { go('goals', 'loans'); }, {k: 1}), 'Estimate.');
 };
 PAGES.house = function () { var p = goalCards(); return (p.house || '') + (p.savings || ''); };
 PAGES.trip = function () { var p = goalCards(); return p.trip || ''; };
@@ -925,7 +925,7 @@ PAGES.more = function () {
   var rc = reviewCount();
   return grp('Money', g('accounts', 'Accounts') + g('statements', 'Card statements') + g('subs', 'Subscriptions') + g('loans', 'Loans'), '') +
     grp('Planning', g('owner', 'Owner pay and taxes') + g('budgets', 'Budgets') + g('save', 'Save more'), '') +
-    grp('Review', g('review', 'Review items', rc ? '<span class="bd2 num">' + rc + '</span>' : '0') + g('questions', 'Questions for Ian', String((D.questions || []).length)) + irow('Daily spending', '', '', function () { POT.spend = 'P'; go('more', 'heat'); }), '') +
+    grp('Review', g('review', 'Review items', rc ? '<span class="bd2 num">' + rc + '</span>' : '0') + g('questions', 'Questions for Ian', String((D.questions || []).length)), '') +
     grp('', g('about', 'Sources and data'), 'Points and anything else: ask Claude in Dispatch.') +
     grp('', irow('Turn off Face ID on this device', '', '', null).replace('class="ir"', 'class="ir press" id="fidoff"') + irow('<span class="badc">Lock now</span>', '', '', lockNow), '');
 };
