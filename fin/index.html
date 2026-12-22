@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="build" content="fin build 112 (2026-12-21)">
+<meta name="build" content="fin build 113 (2026-12-21)">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
@@ -122,7 +122,7 @@ nav button.on::before{content:"";position:absolute;top:-6px;left:50%;width:14px;
 #sh{border-radius:14px 14px 0 0}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 /* ---- iOS light (Ian 2 Dec 2026): inset grouped lists on the grouped background, one accent (system blue) */
-:root{color-scheme:light;--bg:#F2F2F7;--card:#FFFFFF;--sheet:#F2F2F7;--line:rgba(60,60,67,.18);--w:#000;--g:rgba(60,60,67,.6);--t3:rgba(60,60,67,.3);--acc:#007AFF;--p:#000;--b:#000;--teal:#007AFF;--ok:#34C759;--warn:#FF9500;--bad:#FF3B30;--debt:#000;--save:#000;--income:#000;--spend:#000;--sep:rgba(60,60,67,.29)}
+:root{color-scheme:light;--bg:#F2F2F7;--card:#FFFFFF;--sheet:#F2F2F7;--line:rgba(60,60,67,.18);--w:#000;--g:rgba(60,60,67,.8);--t3:rgba(60,60,67,.3);--acc:#0068DB;--p:#000;--b:#000;--teal:#0068DB;--ok:#34C759;--warn:#FF9500;--bad:#FF3B30;--debt:#000;--save:#000;--income:#000;--spend:#000;--sep:rgba(60,60,67,.29)}
 html,body{background:var(--bg);color:#000;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:17px;line-height:1.29;letter-spacing:-.2px}
 body{padding:0 0 calc(66px + env(safe-area-inset-bottom))}
 header{display:block;padding:calc(env(safe-area-inset-top) + 14px) 20px 10px}
@@ -256,7 +256,7 @@ nav button{font-weight:500}.seg button{font-weight:500}.seg button.on{font-weigh
 .sf{margin:8px 16px 24px}
 .is{margin-top:4px}
 /* Lock: placeholder reads as a word, digits keep their spacing */
-#pp::placeholder{letter-spacing:0;font-weight:500;color:rgba(60,60,67,.45)}
+#pp::placeholder{letter-spacing:0;font-weight:500;color:rgba(60,60,67,.76)}
 #lock p{font-size:15px}
 /* Tab bar and inline header: solid, no blur (glass was dropped) */
 nav{background:#F9F9F9;-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -264,10 +264,10 @@ nav{background:#F9F9F9;-webkit-backdrop-filter:none;backdrop-filter:none}
 .callout{box-shadow:0 8px 24px rgba(0,0,0,.06)}
 #sh{transition:transform .3s cubic-bezier(.22,1,.36,1)}
 /* Quiet right side values (Not linked, a range) */
-.ivs{font-size:15px;font-weight:400;color:rgba(60,60,67,.6);font-family:"Jakarta",-apple-system,sans-serif}
+.ivs{font-size:15px;font-weight:400;color:rgba(60,60,67,.8);font-family:"Jakarta",-apple-system,sans-serif}
 /* Card sheet: one big figure, then small rows */
 #sh .chip{margin:0 0 4px}
-.cs-k{font-size:15px;color:rgba(60,60,67,.6);margin-top:8px}
+.cs-k{font-size:15px;color:rgba(60,60,67,.8);margin-top:8px}
 .cs-big{font-size:34px;line-height:40px;font-weight:700!important;letter-spacing:-.4px;color:#000}
 .cs-s{font-size:15px;color:#3C3C43;margin:4px 0 4px}.cs-s b{color:#000;font-weight:600!important}
 #sh .bar{height:8px;margin:8px 0 4px;background:#E5E5EA}
@@ -278,7 +278,7 @@ nav{background:#F9F9F9;-webkit-backdrop-filter:none;backdrop-filter:none}
 .cs-seg{margin:8px 0 8px}
 /* Disclosure for long notes: tap to read, closed by default */
 details.fx{margin-top:8px}
-details.fx summary{list-style:none;cursor:pointer;font-size:15px;font-weight:500;color:#007AFF;min-height:36px;display:flex;align-items:center}
+details.fx summary{list-style:none;cursor:pointer;font-size:15px;font-weight:500;color:#0068DB;min-height:36px;display:flex;align-items:center}
 details.fx summary::-webkit-details-marker{display:none}
 details.fx summary::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 0 4px 8px;transition:transform .2s}
 details.fx[open] summary::after{transform:rotate(225deg);margin:4px 0 0 8px}
@@ -295,6 +295,24 @@ details.fx.sm summary{font-size:13px;min-height:28px}
 .sublink{min-height:44px;display:flex;align-items:center}
 .hcg{gap:2px!important}
 /* DESIGN-1211 END */
+
+/* DESIGN-1221 BEGIN: readable grays, whole titles, even spacing, aligned charts */
+:root{--g:rgba(60,60,67,.8);--acc:#0068DB;--teal:#0068DB}
+nav button{color:#636368}nav button.on{color:var(--acc)}
+.okc,.chip.ok{color:#1B7431}.badc,.chip.bad{color:#D0121B}.warnc,.chip.warn{color:#B93000}
+details.fx summary{color:var(--acc)}
+.dl.dn{color:#1B7431!important}.bd2,nav .bd{background:#D0121B}
+nav button{font-size:11px}
+.it>div:first-child,.row .l div:first-child,.tl .l div:first-child{white-space:normal;overflow:visible;overflow-wrap:break-word;line-height:1.25}
+.tl{padding:10px 16px}
+.row{padding-top:10px;padding-bottom:10px}
+.ct{gap:12px;align-items:baseline}.ct b{flex:0 0 auto;max-width:72%}.ct span{flex:0 1 auto;text-align:right;margin-left:auto}
+.ct span:only-child{margin-left:0}
+.hero+.lab,.hero+.lab.num{margin-top:4px}
+.lab+.row,.muted+.row{margin-top:12px}
+.row svg{flex:none}.row svg+.r{min-width:100px;text-align:right}
+main .card p.muted,#sh p.muted{font-size:15px;line-height:1.4}
+/* DESIGN-1221 END */
 </style>
 </head>
 <body>
@@ -1366,7 +1384,7 @@ PAGES.budgets = function () {
   }).join('');
   var buf = b.bufferSpent || 0, used = b.totalBudget ? (b.totalSpent || 0) / b.totalBudget : 0;
   return '<div class="card"><div class="ct"><b>' + esc(mname(b.month)) + ' budget</b><span class="num">' + Math.round(used * 100) + '% used</span></div>' +
-    '<div class="hero num" style="color:' + mixc(used) + '">' + cu(b.totalSpent) + '</div><div class="lab num">spent of ' + m0(b.totalBudget) + (b.totalSpent > b.totalBudget ? ' &#xB7; <span class="badc" style="font-weight:600">' + m0(b.totalSpent - b.totalBudget) + ' over budget</span>' : '') + '</div>' + obar(b.totalSpent, b.totalBudget) + '</div>' +
+    '<div class="hero num">' + cu(b.totalSpent) + '</div><div class="lab num">spent of ' + m0(b.totalBudget) + (b.totalSpent > b.totalBudget ? ' &#xB7; <span class="badc" style="font-weight:600">' + m0(b.totalSpent - b.totalBudget) + ' over budget</span>' : '') + '</div>' + obar(b.totalSpent, b.totalBudget) + '</div>' +
     '<div class="card"><div class="ct"><b>By category</b><span>tap a ring</span></div><div class="grid3">' + rings + '</div>' +
     '<div class="lab" style="margin-top:14px">Buffer for gifts and one offs ' + m0(b.buffer) + ' (spent ' + m0(buf) + ' outside the 9 lines)</div>' + hbar(buf / (b.buffer || 1), mixc(buf / (b.buffer || 1))) +
     (b.tripPrepaidExcluded ? '<div class="lab num">Prepaid trip costs this month, kept out of the budget: ' + m0(b.tripPrepaidExcluded) + '</div>' : '') +
